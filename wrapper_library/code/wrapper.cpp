@@ -508,7 +508,7 @@ EXPORT_FUNCTION   int RunInferenceAllOutputs(int sessionId, int inputIndex, floa
         size_t expected_size = known_dims_product;
         if ((size_t) inputSize != expected_size) {
           char error_msg[256];
-          snprintf(error_msg, sizeof(error_msg),
+          PLATFORM_SNPRINTF(error_msg, sizeof(error_msg),
             "Input size mismatch: expected %zu, got %d",
             expected_size, inputSize);
           SetSessionError(data, error_msg);
@@ -573,7 +573,7 @@ EXPORT_FUNCTION   int RunInferenceAllOutputs(int sessionId, int inputIndex, floa
         // Проверяем, хватает ли места в буфере
         if (currentOffset + elemCountInt > outputBufferSize) {
           char error_msg[256];
-          snprintf(error_msg, sizeof(error_msg),
+          PLATFORM_SNPRINTF(error_msg, sizeof(error_msg),
             "Output buffer too small: need %d, have %d",
             currentOffset + elemCountInt, outputBufferSize);
           SetSessionError(data, error_msg);

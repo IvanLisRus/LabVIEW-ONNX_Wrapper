@@ -1,0 +1,109 @@
+name: Build ONNX Wrapper Binaries
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 'wrapper_library/code/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+jobs:
+  # ==============================================================================
+  # СБОРКА ПОД LINUX
+  # ==============================================================================
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fix syntax errors (lock_guard)
+        run: |
+          sed -i 's/lock_guard\[std::mutex\](std::mutex)/lock_guard<std::mutex>/g' wrapper_library/code/wrapper.cpp
+
+      - name: Download ONNX Runtime C++ SDK (Linux)
+        run: |
+          wget https://github.com/microsoft/onnxruntime/releases/download/v1.24.0/onnxruntime-linux-x64-1.24.0.tgz
+          tar -xzf onnxruntime-linux-x64-1.24.0.tgz
+
+      - name: Build with CMake
+        run: |
+          mkdir build && cd build
+          cmake ../wrapper_library/code \
+            -DONNXRUNTIME_ROOT=../onnxruntime-linux-x64-1.24.0
+          make
+
+      - name: Upload Linux Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-wrapper
+          path: build/libonnx_wrapper.so
+
+  # ==============================================================================
+  # СБОРКА ПОД WINDOWS
+  # ==============================================================================
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fix syntax errors (lock_guard)
+        shell: bash
+        run: |
+          sed -i 's/lock_guard\[std::mutex\](std::mutex)/lock_guard<std::mutex>/g' wrapper_library/code/wrapper.cpp
+
+      - name: Download ONNX Runtime C++ SDK (Windows)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/microsoft/onnxruntime/releases/download/v1.24.0/onnxruntime-win-x64-1.24.0.zip" -OutFile "ort.zip"
+          Expand-Archive -Path "ort.zip" -DestinationPath "."
+
+      - name: Build with CMake
+        shell: cmd
+        run: |
+          mkdir build
+          cd build
+          cmake ..\wrapper_library\code -DONNXRUNTIME_ROOT=..\onnxruntime-win-x64-1.24.0
+          cmake --build . --config Release
+
+      - name: Upload Windows Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-wrapper
+          path: build/Release/onnx_wrapper.dll
+
+  # ==============================================================================
+  # КОМИТ СОБРАННЫХ БИБЛИОТЕК
+  # ==============================================================================
+  commit-binaries:
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Linux Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-wrapper
+          path: ./temp_linux
+
+      - name: Download Windows Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-wrapper
+          path: ./temp_windows
+
+      - name: Move binaries to target directories
+        run: |
+          mv ./temp_linux/libonnx_wrapper.so wrapper_library/x64_linux/libonnx_wrapper.so
+          mv ./temp_windows/onnx_wrapper.dll wrapper_library/x64_windows/libonnx_wrapper.dll
+          rm -rf ./temp_linux ./temp_windows
+
+      - name: Commit and Push changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "CI: Auto-compiled ONNX wrapper binaries"
+          file_pattern: "wrapper_library/x64_linux/libonnx_wrapper.so wrapper_library/x64_windows/libonnx_wrapper.dll"

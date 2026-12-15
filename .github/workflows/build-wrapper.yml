@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 env:
-  ORT_VERSION: "1.24.0"
+  ORT_VERSION: "1.24.3"
 
 jobs:
   # ==============================================================================
@@ -61,7 +61,7 @@ jobs:
           $repo = "microsoft/onnxruntime"
           $ver = $env:ORT_VERSION
           $file = "onnxruntime-win-x64-$ver.zip"
-          curl.exe -sSL "$hostUrl/$repo/releases/download/v$ver/$file" -o ort.zip
+          curl.exe -fsSL "$hostUrl/$repo/releases/download/v$ver/$file" -o ort.zip
           Expand-Archive -Path "ort.zip" -DestinationPath "."
 
       - name: Build with CMake
@@ -111,3 +111,4 @@ jobs:
         with:
           commit_message: "CI: Auto-compiled ONNX wrapper binaries [skip ci]"
           file_pattern: "wrapper_library/x64_linux/libonnx_wrapper.so wrapper_library/x64_windows/libonnx_wrapper.dll"
+

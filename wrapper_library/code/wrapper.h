@@ -381,7 +381,7 @@ int GetOutputTypeString(int sessionId, int outputIndex, char* buffer, int buffer
  * float outputData[3];
  * RunInference(sessionId, 0, inputData, 10, 0, outputData, 3);
  */
-int RunInference(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
+int RunInferenceSGL(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
                  int outputIndex, float* outputBuffer, int outputSize);
 
 

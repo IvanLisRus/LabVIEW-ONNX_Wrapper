@@ -380,7 +380,7 @@ EXPORT_FUNCTION int GetOutputTypeString(int sessionId, int outputIndex, char* bu
     return 0;
 }
 
-EXPORT_FUNCTION int RunInference(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
+EXPORT_FUNCTION int RunInferenceSGL(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
                  int outputIndex, float* outputBuffer, int outputSize) {
     std::lock_guard<std::mutex> lock(sessionMutex);
     
@@ -450,7 +450,7 @@ EXPORT_FUNCTION int RunInference(int sessionId, int inputIndex, float* inputBuff
         SetSessionError(data, e.what());
         return -1;
     } catch (...) {
-        SetSessionError(data, "Unknown error in RunInference");
+        SetSessionError(data, "Unknown error in RunInferenceSGL");
         return -1;
     }
 }

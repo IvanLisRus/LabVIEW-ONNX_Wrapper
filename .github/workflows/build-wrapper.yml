@@ -13,6 +13,7 @@ permissions:
 
 env:
   ORT_VERSION: "1.24.0"
+  ORT_REPO: "microsoft/onnxruntime"
 
 jobs:
   # ==============================================================================
@@ -26,14 +27,16 @@ jobs:
 
       - name: Download ONNX Runtime C++ SDK (Linux)
         run: |
-          wget -q "https://github.com{{ env.ORT_VERSION }}/onnxruntime-linux-x64-${{ env.ORT_VERSION }}.tgz"
-          tar -xzf "onnxruntime-linux-x64-${{ env.ORT_VERSION }}.tgz"
+          FILE="onnxruntime-linux-x64-${ORT_VERSION}.tgz"
+          URL="https://github.com{ORT_REPO}/releases/download/v${ORT_VERSION}/${FILE}"
+          wget -q "$URL"
+          tar -xzf "$FILE"
 
       - name: Build with CMake
         run: |
           cmake -B build -S wrapper_library/code \
             -DCMAKE_BUILD_TYPE=Release \
-            -DONNXRUNTIME_ROOT="$GITHUB_WORKSPACE/onnxruntime-linux-x64-${{ env.ORT_VERSION }}"
+            -DONNXRUNTIME_ROOT="$GITHUB_WORKSPACE/onnxruntime-linux-x64-${ORT_VERSION}"
           cmake --build build --config Release -j$(nproc)
 
       - name: Upload Linux Artifact
@@ -54,14 +57,16 @@ jobs:
       - name: Download ONNX Runtime C++ SDK (Windows)
         shell: pwsh
         run: |
-          Invoke-WebRequest -Uri "https://github.com{{ env.ORT_VERSION }}/onnxruntime-win-x64-${{ env.ORT_VERSION }}.zip" -OutFile "ort.zip"
+          $file = "onnxruntime-win-x64-$env:ORT_VERSION.zip"
+          $url = "https://github.com"
+          Invoke-WebRequest -Uri $url -OutFile "ort.zip"
           Expand-Archive -Path "ort.zip" -DestinationPath "."
 
       - name: Build with CMake
         shell: pwsh
         run: |
           cmake -B build -S wrapper_library/code `
-            -DONNXRUNTIME_ROOT="$env:GITHUB_WORKSPACE\onnxruntime-win-x64-${{ env.ORT_VERSION }}"
+            -DONNXRUNTIME_ROOT="$env:GITHUB_WORKSPACE\onnxruntime-win-x64-$env:ORT_VERSION"
           cmake --build build --config Release
 
       - name: Upload Windows Artifact
@@ -104,4 +109,3 @@ jobs:
         with:
           commit_message: "CI: Auto-compiled ONNX wrapper binaries [skip ci]"
           file_pattern: "wrapper_library/x64_linux/libonnx_wrapper.so wrapper_library/x64_windows/libonnx_wrapper.dll"
-

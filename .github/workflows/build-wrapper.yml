@@ -13,7 +13,6 @@ permissions:
 
 env:
   ORT_VERSION: "1.24.0"
-  ORT_REPO: "microsoft/onnxruntime"
 
 jobs:
   # ==============================================================================
@@ -27,10 +26,11 @@ jobs:
 
       - name: Download ONNX Runtime C++ SDK (Linux)
         run: |
+          HOST="https://github.com"
+          REPO="microsoft/onnxruntime"
           FILE="onnxruntime-linux-x64-${ORT_VERSION}.tgz"
-          URL="https://github.com{ORT_REPO}/releases/download/v${ORT_VERSION}/${FILE}"
-          wget -q "$URL"
-          tar -xzf "$FILE"
+          wget -q "${HOST}/${REPO}/releases/download/v${ORT_VERSION}/${FILE}"
+          tar -xzf "${FILE}"
 
       - name: Build with CMake
         run: |
@@ -57,9 +57,11 @@ jobs:
       - name: Download ONNX Runtime C++ SDK (Windows)
         shell: pwsh
         run: |
-          $file = "onnxruntime-win-x64-$env:ORT_VERSION.zip"
-          $url = "https://github.com"
-          Invoke-WebRequest -Uri $url -OutFile "ort.zip"
+          $hostUrl = "https://github.com"
+          $repo = "microsoft/onnxruntime"
+          $ver = $env:ORT_VERSION
+          $file = "onnxruntime-win-x64-$ver.zip"
+          curl.exe -sSL "$hostUrl/$repo/releases/download/v$ver/$file" -o ort.zip
           Expand-Archive -Path "ort.zip" -DestinationPath "."
 
       - name: Build with CMake

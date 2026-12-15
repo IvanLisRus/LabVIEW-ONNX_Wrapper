@@ -10,6 +10,13 @@
 
 #include <stdint.h>
 
+#ifdef _WIN32
+    #define EXPORT_FUNCTION __declspec(dllexport)
+#else
+    #define EXPORT_FUNCTION __attribute__((visibility("default")))
+#endif
+
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -67,44 +74,44 @@ extern "C" {
  * УПРАВЛЕНИЕ СЕССИЯМИ
  * ============================================================================ */
 
-int CreateSession(const char* modelPath);
-int IsSessionLoaded(int sessionId);
-int UnloadSession(int sessionId);
-int ReloadSession(int sessionId);
-int DestroySession(int sessionId);
-void DestroyAllSessions(void);
+EXPORT_FUNCTION int CreateSession(const char* modelPath);
+EXPORT_FUNCTION int IsSessionLoaded(int sessionId);
+EXPORT_FUNCTION int UnloadSession(int sessionId);
+EXPORT_FUNCTION int ReloadSession(int sessionId);
+EXPORT_FUNCTION int DestroySession(int sessionId);
+EXPORT_FUNCTION void DestroyAllSessions(void);
 
 /* ============================================================================
  * ИНТРОСПЕКЦИЯ МОДЕЛИ - КОЛИЧЕСТВО И ИМЕНА
  * ============================================================================ */
 
-int GetInputCount(int sessionId);
-int GetOutputCount(int sessionId);
-int GetInputName(int sessionId, int index, char* buffer, int bufferSize);
-int GetOutputName(int sessionId, int index, char* buffer, int bufferSize);
+EXPORT_FUNCTION int GetInputCount(int sessionId);
+EXPORT_FUNCTION int GetOutputCount(int sessionId);
+EXPORT_FUNCTION int GetInputName(int sessionId, int index, char* buffer, int bufferSize);
+EXPORT_FUNCTION int GetOutputName(int sessionId, int index, char* buffer, int bufferSize);
 
 /* ============================================================================
  * ИНТРОСПЕКЦИЯ МОДЕЛИ - ФОРМА ТЕНЗОРА (SHAPE)
  * ============================================================================ */
 
-int GetInputShapeDimCount(int sessionId, int inputIndex);
-int64_t GetInputShapeDim(int sessionId, int inputIndex, int dimIndex);
-int GetOutputShapeDimCount(int sessionId, int outputIndex);
-int64_t GetOutputShapeDim(int sessionId, int outputIndex, int dimIndex);
+EXPORT_FUNCTION int GetInputShapeDimCount(int sessionId, int inputIndex);
+EXPORT_FUNCTION int64_t GetInputShapeDim(int sessionId, int inputIndex, int dimIndex);
+EXPORT_FUNCTION int GetOutputShapeDimCount(int sessionId, int outputIndex);
+EXPORT_FUNCTION int64_t GetOutputShapeDim(int sessionId, int outputIndex, int dimIndex);
 
 /* ============================================================================
  * ИНТРОСПЕКЦИЯ МОДЕЛИ - ТИПЫ ДАННЫХ (ONNX И LABVIEW)
  * ============================================================================ */
 
-int GetInputType(int sessionId, int inputIndex);
-int GetOutputType(int sessionId, int outputIndex);
-int GetInputTypeString(int sessionId, int inputIndex, char* buffer, int bufferSize);
-int GetOutputTypeString(int sessionId, int outputIndex, char* buffer, int bufferSize);
+EXPORT_FUNCTION int GetInputType(int sessionId, int inputIndex);
+EXPORT_FUNCTION int GetOutputType(int sessionId, int outputIndex);
+EXPORT_FUNCTION int GetInputTypeString(int sessionId, int inputIndex, char* buffer, int bufferSize);
+EXPORT_FUNCTION int GetOutputTypeString(int sessionId, int outputIndex, char* buffer, int bufferSize);
 
-int GetInputLabVIEWType(int sessionId, int inputIndex);
-int GetOutputLabVIEWType(int sessionId, int outputIndex);
-int GetInputLabVIEWTypeString(int sessionId, int inputIndex, char* buffer, int bufferSize);
-int GetOutputLabVIEWTypeString(int sessionId, int outputIndex, char* buffer, int bufferSize);
+EXPORT_FUNCTION int GetInputLabVIEWType(int sessionId, int inputIndex);
+EXPORT_FUNCTION int GetOutputLabVIEWType(int sessionId, int outputIndex);
+EXPORT_FUNCTION int GetInputLabVIEWTypeString(int sessionId, int inputIndex, char* buffer, int bufferSize);
+EXPORT_FUNCTION int GetOutputLabVIEWTypeString(int sessionId, int outputIndex, char* buffer, int bufferSize);
 
 /* ============================================================================
  * ИНФЕРЕНС (ВЫПОЛНЕНИЕ МОДЕЛИ)
@@ -113,19 +120,19 @@ int GetOutputLabVIEWTypeString(int sessionId, int outputIndex, char* buffer, int
 /**
  * @brief Базовый инференс для SGL (Float32) буферов (оставлен без изменений).
  */
-int RunInferenceSGL(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
+EXPORT_FUNCTION int RunInferenceSGL(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
                     int outputIndex, float* outputBuffer, int outputSize);
 
 /**
  * @brief Универсальный инференс (базовая версия на SGL с авто-конвертацией FLOAT32/FLOAT16/BFLOAT16).
  */
-int RunInference(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
+EXPORT_FUNCTION int RunInference(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
                  int outputIndex, float* outputBuffer, int outputSize);
 
 /**
  * @brief Выполнить инференс и получить все выходы модели в единый плоский буфер SGL.
  */
-int RunInferenceAllOutputs(int sessionId, int inputIndex, float* inputBuffer, int inputSize,
+EXPORT_FUNCTION int RunInferenceAllOutputs(int sessionId, int inputIndex, float* inputBuffer, int inputSize,
                            int outputCount, float* outputBuffer, int outputBufferSize,
                            int* outputSizes);
 
@@ -133,12 +140,12 @@ int RunInferenceAllOutputs(int sessionId, int inputIndex, float* inputBuffer, in
  * МЕТАДАННЫЕ МОДЕЛИ И ОБРАБОТКА ОШИБОК
  * ============================================================================ */
 
-int GetMetadataCount(int sessionId);
-int GetMetadataKey(int sessionId, int index, char* buffer, int bufferSize);
-int GetMetadataValue(int sessionId, const char* key, char* buffer, int bufferSize);
+EXPORT_FUNCTION int GetMetadataCount(int sessionId);
+EXPORT_FUNCTION int GetMetadataKey(int sessionId, int index, char* buffer, int bufferSize);
+EXPORT_FUNCTION int GetMetadataValue(int sessionId, const char* key, char* buffer, int bufferSize);
 
-int GetLastErrorMessage(int sessionId, char* buffer, int bufferSize);
-void ClearLastError(int sessionId);
+EXPORT_FUNCTION int GetLastErrorMessage(int sessionId, char* buffer, int bufferSize);
+EXPORT_FUNCTION void ClearLastError(int sessionId);
 
 #ifdef __cplusplus
 }

@@ -529,6 +529,7 @@ EXPORT_FUNCTION int GetOutputLabVIEWTypeString(int sessionId, int outputIndex, c
     return (lvType == LV_DATA_TYPE_UNKNOWN) ? -1 : 0;
 }
 
+
 // === ОРИГИНАЛЬНАЯ ФУНКЦИЯ RunInferenceSGL (БЕЗ ИЗМЕНЕНИЙ) ===
 EXPORT_FUNCTION int RunInferenceSGL(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
                                     int outputIndex, float* outputBuffer, int outputSize) {

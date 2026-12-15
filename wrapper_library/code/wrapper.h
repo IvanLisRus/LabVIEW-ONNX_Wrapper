@@ -385,6 +385,11 @@ int RunInference(int sessionId, int inputIndex, float* inputBuffer, int inputSiz
                  int outputIndex, float* outputBuffer, int outputSize);
 
 
+int RunInferenceAllOutputs(int sessionId, int inputIndex, float* inputBuffer, int inputSize,
+                           int outputCount, float* outputBuffer, int outputBufferSize,
+                           int* outputSizes);
+
+
 /* ============================================================================
  * МЕТАДАННЫЕ МОДЕЛИ
  * ============================================================================ */

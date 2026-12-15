@@ -504,31 +504,32 @@ static bool WriteOutputTensorToBytes(
         case ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT8E4M3FN: {
             const Ort::Float8E4M3FN_t* src = ORT_GET_TENSOR_DATA(tensor, Ort::Float8E4M3FN_t);
             float* dst = reinterpret_cast<float*>(dstBytes);
-            for (int i = 0; i < elemCount; i++) dst[i] = src[i].ToFloat();
+            for (int i = 0; i < elemCount; i++) dst[i] = static_cast<float>(src[i]);
             return true;
         }
 
         case ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT8E4M3FNUZ: {
             const Ort::Float8E4M3FNUZ_t* src = ORT_GET_TENSOR_DATA(tensor, Ort::Float8E4M3FNUZ_t);
             float* dst = reinterpret_cast<float*>(dstBytes);
-            for (int i = 0; i < elemCount; i++) dst[i] = src[i].ToFloat();
+            for (int i = 0; i < elemCount; i++) dst[i] = static_cast<float>(src[i]);
             return true;
         }
 
         case ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT8E5M2: {
             const Ort::Float8E5M2_t* src = ORT_GET_TENSOR_DATA(tensor, Ort::Float8E5M2_t);
             float* dst = reinterpret_cast<float*>(dstBytes);
-            for (int i = 0; i < elemCount; i++) dst[i] = src[i].ToFloat();
+            for (int i = 0; i < elemCount; i++) dst[i] = static_cast<float>(src[i]);
             return true;
         }
 
         case ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT8E5M2FNUZ: {
             const Ort::Float8E5M2FNUZ_t* src = ORT_GET_TENSOR_DATA(tensor, Ort::Float8E5M2FNUZ_t);
             float* dst = reinterpret_cast<float*>(dstBytes);
-            for (int i = 0; i < elemCount; i++) dst[i] = src[i].ToFloat();
+            for (int i = 0; i < elemCount; i++) dst[i] = static_cast<float>(src[i]);
             return true;
         }
 #endif
+
 
         default:
             SetSessionError(data, "Unsupported ONNX output tensor data type");

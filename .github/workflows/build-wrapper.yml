@@ -26,14 +26,17 @@ jobs:
 
       - name: Download ONNX Runtime C++ SDK (Linux)
         run: |
-          wget -q "https://github.com{{ env.ORT_VERSION }}/onnxruntime-linux-x64-${{ env.ORT_VERSION }}.tgz"
-          tar -xzf "onnxruntime-linux-x64-${{ env.ORT_VERSION }}.tgz"
+          HOST="https://github.com"
+          REPO="microsoft/onnxruntime"
+          FILE="onnxruntime-linux-x64-${ORT_VERSION}.tgz"
+          wget -q "${HOST}/${REPO}/releases/download/v${ORT_VERSION}/${FILE}"
+          tar -xzf "${FILE}"
 
       - name: Build with CMake
         run: |
           cmake -B build -S wrapper_library/code \
             -DCMAKE_BUILD_TYPE=Release \
-            -DONNXRUNTIME_ROOT="$GITHUB_WORKSPACE/onnxruntime-linux-x64-${{ env.ORT_VERSION }}"
+            -DONNXRUNTIME_ROOT="$GITHUB_WORKSPACE/onnxruntime-linux-x64-${ORT_VERSION}"
           cmake --build build --config Release -j$(nproc)
 
       - name: Upload Linux Artifact
@@ -54,14 +57,18 @@ jobs:
       - name: Download ONNX Runtime C++ SDK (Windows)
         shell: pwsh
         run: |
-          Invoke-WebRequest -Uri "https://github.com{{ env.ORT_VERSION }}/onnxruntime-win-x64-${{ env.ORT_VERSION }}.zip" -OutFile "ort.zip"
+          $hostUrl = "https://github.com"
+          $repo = "microsoft/onnxruntime"
+          $ver = $env:ORT_VERSION
+          $file = "onnxruntime-win-x64-$ver.zip"
+          curl.exe -sSL "$hostUrl/$repo/releases/download/v$ver/$file" -o ort.zip
           Expand-Archive -Path "ort.zip" -DestinationPath "."
 
       - name: Build with CMake
         shell: pwsh
         run: |
           cmake -B build -S wrapper_library/code `
-            -DONNXRUNTIME_ROOT="$env:GITHUB_WORKSPACE\onnxruntime-win-x64-${{ env.ORT_VERSION }}"
+            -DONNXRUNTIME_ROOT="$env:GITHUB_WORKSPACE\onnxruntime-win-x64-$env:ORT_VERSION"
           cmake --build build --config Release
 
       - name: Upload Windows Artifact

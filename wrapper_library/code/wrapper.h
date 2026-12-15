@@ -16,7 +16,6 @@
     #define EXPORT_FUNCTION __attribute__((visibility("default")))
 #endif
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -118,23 +117,46 @@ EXPORT_FUNCTION int GetOutputLabVIEWTypeString(int sessionId, int outputIndex, c
  * ============================================================================ */
 
 /**
- * @brief Базовый инференс для SGL (Float32) буферов (оставлен без изменений).
+ * @brief Универсальный инференс для всех входов и выходов модели через плоские U8-буферы.
+ *
+ * @param sessionId            [IN]  ID сессии
+ * @param inputBuffer          [IN]  Единый массив байт (U8, little-endian) со всеми входами подряд
+ * @param inputBufferByteSize  [IN]  Общий размер inputBuffer в байтах
+ * @param inputElementCounts   [IN]  Массив количества элементов для каждого входа (длина = inputCount)
+ * @param inputCount           [IN]  Количество входов модели
+ * @param outputBuffer         [OUT] Выделенный в LabVIEW буфер байт (U8) для всех выходов
+ * @param outputBufferByteSize [IN]  Размер выделенного outputBuffer в байтах
+ * @param outputElementCounts  [OUT] Массив количества элементов для каждого выхода (длина = outputCount)
+ * @param outputByteSizes      [OUT] Массив размеров каждого выхода в байтах (длина = outputCount)
+ * @param outputCount          [IN]  Количество выходов модели
+ *
+ * @return 0 при успехе, -1 при ошибке
+ */
+EXPORT_FUNCTION int RunInference(
+    int sessionId,
+    const uint8_t* inputBuffer,
+    int inputBufferByteSize,
+    const int* inputElementCounts,
+    int inputCount,
+    uint8_t* outputBuffer,
+    int outputBufferByteSize,
+    int* outputElementCounts,
+    int* outputByteSizes,
+    int outputCount
+);
+
+/**
+ * @brief Базовый инференс для SGL (Float32) буферов (оставлен для обратной совместимости).
  */
 EXPORT_FUNCTION int RunInferenceSGL(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
-                    int outputIndex, float* outputBuffer, int outputSize);
+                                    int outputIndex, float* outputBuffer, int outputSize);
 
 /**
- * @brief Универсальный инференс (базовая версия на SGL с авто-конвертацией FLOAT32/FLOAT16/BFLOAT16).
- */
-EXPORT_FUNCTION int RunInference(int sessionId, int inputIndex, float* inputBuffer, int inputSize, 
-                 int outputIndex, float* outputBuffer, int outputSize);
-
-/**
- * @brief Выполнить инференс и получить все выходы модели в единый плоский буфер SGL.
+ * @brief Инференс всех выходов в один SGL буфер (оставлен для обратной совместимости).
  */
 EXPORT_FUNCTION int RunInferenceAllOutputs(int sessionId, int inputIndex, float* inputBuffer, int inputSize,
-                           int outputCount, float* outputBuffer, int outputBufferSize,
-                           int* outputSizes);
+                                           int outputCount, float* outputBuffer, int outputBufferSize,
+                                           int* outputSizes);
 
 /* ============================================================================
  * МЕТАДАННЫЕ МОДЕЛИ И ОБРАБОТКА ОШИБОК

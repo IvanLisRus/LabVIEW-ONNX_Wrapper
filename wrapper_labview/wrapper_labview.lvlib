@@ -64,6 +64,7 @@ Telegram: https://t.me/IvanLis</Property>
 		<Item Name="Get Metadata.vi" Type="VI" URL="../API/Get Metadata.vi"/>
 		<Item Name="Introspection Input.vi" Type="VI" URL="../API/Introspection Input.vi"/>
 		<Item Name="Introspection Output.vi" Type="VI" URL="../API/Introspection Output.vi"/>
+		<Item Name="RunInference.vi" Type="VI" URL="../API/RunInference.vi"/>
 		<Item Name="RunInference_SGL.vi" Type="VI" URL="../API/RunInference_SGL.vi"/>
 		<Item Name="RunInference_I64.vi" Type="VI" URL="../API/RunInference_I64.vi"/>
 		<Item Name="RunInference_U64.vi" Type="VI" URL="../API/RunInference_U64.vi"/>

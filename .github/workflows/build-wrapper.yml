@@ -4,7 +4,7 @@ on:
   push:
     branches: [ "main", "master" ]
     paths:
-      - 'wrapper_library/code/**'
+      - 'onnx_wrapper/code/**'
       - '.github/workflows/**'
   workflow_dispatch:
 
@@ -34,7 +34,7 @@ jobs:
 
       - name: Build with CMake
         run: |
-          cmake -B build -S wrapper_library/code \
+          cmake -B build -S onnx_wrapper/code \
             -DCMAKE_BUILD_TYPE=Release \
             -DONNXRUNTIME_ROOT="$GITHUB_WORKSPACE/onnxruntime-linux-x64-${ORT_VERSION}"
           cmake --build build --config Release -j$(nproc)
@@ -67,7 +67,7 @@ jobs:
       - name: Build with CMake
         shell: pwsh
         run: |
-          cmake -B build -S wrapper_library/code `
+          cmake -B build -S onnx_wrapper/code `
             -DONNXRUNTIME_ROOT="$env:GITHUB_WORKSPACE\onnxruntime-win-x64-$env:ORT_VERSION"
           cmake --build build --config Release
 
@@ -101,14 +101,14 @@ jobs:
 
       - name: Move binaries to target directories
         run: |
-          mkdir -p wrapper_library/x64_linux wrapper_library/x64_windows
-          mv ./temp_linux/libonnx_wrapper.so wrapper_library/x64_linux/libonnx_wrapper.so
-          mv ./temp_windows/onnx_wrapper.dll wrapper_library/x64_windows/libonnx_wrapper.dll
+          mkdir -p onnx_wrapper/x64_linux onnx_wrapper/x64_windows
+          mv ./temp_linux/libonnx_wrapper.so onnx_wrapper/x64_linux/libonnx_wrapper.so
+          mv ./temp_windows/onnx_wrapper.dll onnx_wrapper/x64_windows/libonnx_wrapper.dll
           rm -rf ./temp_linux ./temp_windows
 
       - name: Commit and Push changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "CI: Auto-compiled ONNX wrapper binaries [skip ci]"
-          file_pattern: "wrapper_library/x64_linux/libonnx_wrapper.so wrapper_library/x64_windows/libonnx_wrapper.dll"
+          file_pattern: "onnx_wrapper/x64_linux/libonnx_wrapper.so onnx_wrapper/x64_windows/libonnx_wrapper.dll"
 

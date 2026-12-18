@@ -1,5 +1,5 @@
 ﻿<?xml version='1.0' encoding='UTF-8'?>
-<Project Type="Project" LVVersion="17008000">
+<Project Type="Project" LVVersion="18008000">
 	<Property Name="CCSymbols" Type="Str"></Property>
 	<Property Name="NI.LV.All.SaveVersion" Type="Str">17.0</Property>
 	<Property Name="NI.LV.All.SourceOnly" Type="Bool">true</Property>
@@ -14,6 +14,10 @@
 		<Property Name="server.vi.callsEnabled" Type="Bool">true</Property>
 		<Property Name="server.vi.propertiesEnabled" Type="Bool">true</Property>
 		<Property Name="specify.custom.address" Type="Bool">false</Property>
+		<Item Name="onnx_wrapper" Type="Folder">
+			<Property Name="NI.SortType" Type="Int">3</Property>
+			<Item Name="wrapper_labview.lvlib" Type="Library" URL="../onnx_wrapper/labview/wrapper_labview.lvlib"/>
+		</Item>
 		<Item Name="synthetic_onnx" Type="Folder">
 			<Item Name="synthetic_in(float32_float64_uint8_int8_uint16)_out(int16_uint32_int32_uint64_int64).onnx" Type="Document" URL="../synthetic_onnx/synthetic_in(float32_float64_uint8_int8_uint16)_out(int16_uint32_int32_uint64_int64).onnx"/>
 			<Item Name="synthetic_in(float64_uint8_int8)_out(float32_uint16).onnx" Type="Document" URL="../synthetic_onnx/synthetic_in(float64_uint8_int8)_out(float32_uint16).onnx"/>
@@ -35,28 +39,17 @@
 			<Item Name="synthetic_in_out(uint32).onnx" Type="Document" URL="../synthetic_onnx/synthetic_in_out(uint32).onnx"/>
 			<Item Name="synthetic_in_out(uint64).onnx" Type="Document" URL="../synthetic_onnx/synthetic_in_out(uint64).onnx"/>
 		</Item>
-		<Item Name="wrapper_labview" Type="Folder">
-			<Item Name="wrapper_labview.lvlib" Type="Library" URL="../wrapper_labview/wrapper_labview.lvlib"/>
-			<Item Name="wrapper_test.lvlib" Type="Library" URL="../wrapper_test/wrapper_test.lvlib"/>
-		</Item>
-		<Item Name="wrapper_library" Type="Folder">
-			<Item Name="code" Type="Folder">
-				<Item Name="CMakeLists.txt" Type="Document" URL="../wrapper_library/code/CMakeLists.txt"/>
-				<Item Name="wrapper.cpp" Type="Document" URL="../wrapper_library/code/wrapper.cpp"/>
-				<Item Name="wrapper.h" Type="Document" URL="../wrapper_library/code/wrapper.h"/>
-			</Item>
-			<Item Name="x64_linux" Type="Folder">
-				<Item Name="libonnx_wrapper.so" Type="Document" URL="../wrapper_library/x64_linux/libonnx_wrapper.so"/>
-				<Item Name="libonnxruntime.so.1" Type="Document" URL="../wrapper_library/x64_linux/libonnxruntime.so.1"/>
-				<Item Name="libonnxruntime_providers_shared.so" Type="Document" URL="../wrapper_library/x64_linux/libonnxruntime_providers_shared.so"/>
-			</Item>
-			<Item Name="x64_windows" Type="Folder">
-				<Item Name="libonnx_wrapper.dll" Type="Document" URL="../wrapper_library/x64_windows/libonnx_wrapper.dll"/>
-				<Item Name="onnxruntime.dll" Type="Document" URL="../wrapper_library/x64_windows/onnxruntime.dll"/>
-				<Item Name="onnxruntime_providers_shared.dll" Type="Document" URL="../wrapper_library/x64_windows/onnxruntime_providers_shared.dll"/>
+		<Item Name="wrapper_test.lvlib" Type="Library" URL="../wrapper_test/wrapper_test.lvlib"/>
+		<Item Name="Dependencies" Type="Dependencies">
+			<Item Name="vi.lib" Type="Folder">
+				<Item Name="Application Directory.vi" Type="VI" URL="/&lt;vilib&gt;/Utility/file.llb/Application Directory.vi"/>
+				<Item Name="Error Cluster From Error Code.vi" Type="VI" URL="/&lt;vilib&gt;/Utility/error.llb/Error Cluster From Error Code.vi"/>
+				<Item Name="Get File Extension.vi" Type="VI" URL="/&lt;vilib&gt;/Utility/libraryn.llb/Get File Extension.vi"/>
+				<Item Name="List Directory and LLBs.vi" Type="VI" URL="/&lt;vilib&gt;/Utility/libraryn.llb/List Directory and LLBs.vi"/>
+				<Item Name="NI_FileType.lvlib" Type="Library" URL="/&lt;vilib&gt;/Utility/lvfile.llb/NI_FileType.lvlib"/>
+				<Item Name="Recursive File List.vi" Type="VI" URL="/&lt;vilib&gt;/Utility/libraryn.llb/Recursive File List.vi"/>
 			</Item>
 		</Item>
-		<Item Name="Dependencies" Type="Dependencies"/>
 		<Item Name="Build Specifications" Type="Build"/>
 	</Item>
 </Project>

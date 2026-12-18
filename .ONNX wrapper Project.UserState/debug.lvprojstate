@@ -16,18 +16,5 @@
         </Smart>
       </Probes>
     </VI>
-    <VI name="wrapper_labview.lvlib:GetOutputShapeDim.vi">
-      <Breakpoints>
-        <NodeIndexes>
-        </NodeIndexes>
-        <SignalIndexes>
-          <Signal index="619" enabled="1"/>
-        </SignalIndexes>
-      </Breakpoints>
-      <Probes>
-        <Generic>
-        </Generic>
-      </Probes>
-    </VI>
   </Target>
 </Configuration>

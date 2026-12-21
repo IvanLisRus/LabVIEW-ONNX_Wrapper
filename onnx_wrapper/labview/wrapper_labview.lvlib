@@ -46,10 +46,8 @@ Telegram: https://t.me/IvanLis</Property>
 	</Item>
 	<Item Name="Introspection Shape" Type="Folder">
 		<Item Name="GetInputShapeDim.vi" Type="VI" URL="../Introspection Shape/GetInputShapeDim.vi"/>
-		<Item Name="GetInputShapeDim_.vi" Type="VI" URL="../Introspection Shape/GetInputShapeDim_.vi"/>
 		<Item Name="GetInputShapeDimCount.vi" Type="VI" URL="../Introspection Shape/GetInputShapeDimCount.vi"/>
 		<Item Name="GetOutputShapeDim.vi" Type="VI" URL="../Introspection Shape/GetOutputShapeDim.vi"/>
-		<Item Name="GetOutputShapeDim_.vi" Type="VI" URL="../Introspection Shape/GetOutputShapeDim_.vi"/>
 		<Item Name="GetOutputShapeDimCount.vi" Type="VI" URL="../Introspection Shape/GetOutputShapeDimCount.vi"/>
 	</Item>
 	<Item Name="Introspection Type" Type="Folder">

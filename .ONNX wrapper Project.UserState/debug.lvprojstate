@@ -1,20 +1,5 @@
 <Configuration>
   <Target name="My Computer">
     <EnableDebuggingForAllVIs>0</EnableDebuggingForAllVIs>
-    <VI name="wrapper_labview.lvlib:CreateSession.vi">
-      <Breakpoints>
-        <NodeIndexes>
-        </NodeIndexes>
-        <SignalIndexes>
-        </SignalIndexes>
-      </Breakpoints>
-      <Probes>
-        <Generic>
-        </Generic>
-        <Smart>
-          <Probe signalUID="1501" menuID="-1" itemID="-1" path="/usr/local/natinst/LabVIEW-2026-64/vi.lib/_probes/default/PathProbe.vi"/>
-        </Smart>
-      </Probes>
-    </VI>
   </Target>
 </Configuration>

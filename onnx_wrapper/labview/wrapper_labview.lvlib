@@ -1,13 +1,12 @@
 ﻿<?xml version='1.0' encoding='UTF-8'?>
-<Library LVVersion="18008000">
+<Library LVVersion="17008000">
 	<Property Name="NI.Lib.Description" Type="Str">Created IvanLis by LabVIEW Portal
 Profile: http://labviewportal.org/memberlist.php?mode=viewprofile&amp;u=987
 eMail: IvanLisanov@gMail.com
 Telegram: https://t.me/IvanLis</Property>
 	<Property Name="NI.Lib.HelpPath" Type="Str"></Property>
-	<Property Name="NI.Lib.Icon" Type="Bin">'!#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!*;!!!*Q(C=\:5^&lt;BN"$%9`'SF3"&gt;!*%KA,AF3]1!J6\F8E!CQ#&amp;?F5RE);89&amp;8U"85J$8!+_A+KF.F]Z;B.I;"B2M&lt;3?%:=8]_=MCX-Y/26/WV^'K]$\/NP:O:6B'TXIL1:@2YLV^@BEO'&gt;J=[4*@.P7&amp;``60%R@X1`T$`Z*_JPZH`O+@S0^,UUF\;PWWX&lt;Y@BZ\&gt;B_$8;IRPW7@&lt;M6:UT7'+"/7;K]S82%TX2%TX2%TX1!TX1!TX1!^X2(&gt;X2(&gt;X2(&gt;X1$&gt;X1$&gt;X1$&lt;U[ON#&amp;,H31EO**I32JEC!*"E8**?&amp;*?"+?B)&gt;8*4Q*4]+4]#1]B#DB38A3HI1HY7'9%J[%*_&amp;*?")?5B6*6E?(*_%BP1+?A#@A#8A#(EIKY!E!AG*"YC!*'!K=Q50!%`!%0$QKY!FY!J[!*_$"L9!HY!FY!J[!BS%V+V%U9U?(BT2S?"Q?B]@B=8B),9@(Y8&amp;Y("[(BX*S?"Q?"])J[#1(1=YA*]"Z=8A=(GZS?"Q?B]@B=8BQV1JZT=R)-X:U?!Q?A]@A-8A-(F,)Y$&amp;Y$"[$R_!BL1Q?A]@A-8A-(EL*Y$&amp;Y$"Y$R#B+?2H*D)&amp;'E#%900RKNVCN5B3*6:&gt;[][IXJ8KTK4?2?H/I&amp;VW^G/J&amp;5E__?F,6E[7?"08(K;(6-/IC[M&amp;DI-Z=4^A2/W"\&lt;)ONM27WR"&lt;DU#=/0*`0/JV//B[0/BQ/WO`XWG[X7K`87KV77C[87CQ7UT(QDDY&gt;#(`/J;`3GU`3^9_\G__\DV^WOQ_@LX&lt;P&lt;X;X&gt;RBR&amp;XOG`^,`Y'T5N?\H:9Z_![H$OB]!!!!!</Property>
+	<Property Name="NI.Lib.Icon" Type="Bin">&amp;Q#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!*;!!!*Q(C=\:5^&lt;BN"$%9`'SF3"&gt;!*%KA,AF3]1!J6\F8E!CQ#&amp;?F5RE);89&amp;8U"85J$8!+_A+KF.F]Z;B.I;"B2M&lt;3?%:=8]_=MCX-Y/26/WV^'K]$\/NP:O:6B'TXIL1:@2YLV^@BEO'&gt;J=[4*@.P7&amp;``60%R@X1`T$`Z*_JPZH`O+@S0^,UUF\;PWWX&lt;Y@BZ\&gt;B_$8;IRPW7@&lt;M6:UT7'+"/7;K]S82%TX2%TX2%TX1!TX1!TX1!^X2(&gt;X2(&gt;X2(&gt;X1$&gt;X1$&gt;X1$&lt;U[ON#&amp;,H31EO**I32JEC!*"E8**?&amp;*?"+?B)&gt;8*4Q*4]+4]#1]B#DB38A3HI1HY7'9%J[%*_&amp;*?")?5B6*6E?(*_%BP1+?A#@A#8A#(EIKY!E!AG*"YC!*'!K=Q50!%`!%0$QKY!FY!J[!*_$"L9!HY!FY!J[!BS%V+V%U9U?(BT2S?"Q?B]@B=8B),9@(Y8&amp;Y("[(BX*S?"Q?"])J[#1(1=YA*]"Z=8A=(GZS?"Q?B]@B=8BQV1JZT=R)-X:U?!Q?A]@A-8A-(F,)Y$&amp;Y$"[$R_!BL1Q?A]@A-8A-(EL*Y$&amp;Y$"Y$R#B+?2H*D)&amp;'E#%900RKNVCN5B3*6:&gt;[][IXJ8KTK4?2?H/I&amp;VW^G/J&amp;5E__?F,6E[7?"08(K;(6-/IC[M&amp;DI-Z=4^A2/W"\&lt;)ONM27WR"&lt;DU#=/0*`0/JV//B[0/BQ/WO`XWG[X7K`87KV77C[87CQ7UT(QDDY&gt;#(`/J;`3GU`3^9_\G__\DV^WOQ_@LX&lt;P&lt;X;X&gt;RBR&amp;XOG`^,`Y'T5N?\H:9Z_![H$OB]!!!!!</Property>
 	<Property Name="NI.Lib.LocalName" Type="Str">wrapper_labview Library</Property>
-	<Property Name="NI.Lib.SourceVersion" Type="Int">402685952</Property>
 	<Property Name="NI.Lib.Version" Type="Str">1.0.0.0</Property>
 	<Property Name="NI.LV.All.SaveVersion" Type="Str">17.0</Property>
 	<Property Name="NI.LV.All.SourceOnly" Type="Bool">true</Property>
